@@ -1,32 +1,40 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
+import {
+  ADSENSE_CLIENT_ID,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+  isAdSenseConfigured
+} from "@/lib/site";
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-plus-jakarta"
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains-mono"
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://malsanka.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Charitha — Independent Developer & AI Builder",
-    template: "%s | Charitha"
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME}`
   },
-  description: "Charitha is an independent developer and AI builder building thoughtful digital products, intelligent tools, agent workflows and automation systems.",
-  applicationName: "Charitha Portfolio",
-  authors: [{ name: "Charitha", url: "https://malsanka.com" }],
-  creator: "Charitha",
-  keywords: [
-    "Charitha",
-    "Independent Developer",
-    "AI Builder",
-    "AI Vibe Coder",
-    "Sri Lanka Developer",
-    "Full-Stack Developer",
-    "Agent Systems",
-    "Workflow Automation",
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Rust",
-    "malsanka.com"
-  ],
-  alternates: { canonical: "https://malsanka.com" },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: {
+    canonical: `${SITE_URL}/`
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -35,87 +43,90 @@ export const metadata: Metadata = {
     apple: "/icon.svg"
   },
   openGraph: {
-    title: "Charitha — Independent Developer & AI Builder",
-    description: "Designing what's next with modern code, agent systems and AI intelligence.",
-    url: "https://malsanka.com",
-    siteName: "Charitha",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_US",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Charitha — Developer & AI Builder" }]
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Charitha — Independent Developer & AI Builder",
-    description: "Designing what's next with modern code, agent systems and AI intelligence.",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
     images: ["/og-image.png"]
   },
   robots: {
     index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1
-    }
+    follow: true
   }
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090909"
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://malsanka.com/#person",
-      "name": "Charitha",
-      "url": "https://malsanka.com",
-      "image": "https://malsanka.com/images/portfolio-portrait-dark-hero.webp",
-      "jobTitle": "Independent Developer & AI Builder",
-      "sameAs": ["https://github.com/charitha-only"],
-      "knowsAbout": [
-        "Full-Stack Development",
-        "Artificial Intelligence",
-        "AI Agents",
-        "Automation Systems",
-        "TypeScript",
-        "Next.js",
-        "React",
-        "Rust",
-        "Flutter"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "LK"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://malsanka.com/#website",
-      "url": "https://malsanka.com",
-      "name": "Charitha Portfolio",
-      "publisher": { "@id": "https://malsanka.com/#person" },
-      "inLanguage": "en"
-    }
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" }
   ]
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var saved = localStorage.getItem('ai-compass-theme');
+    var theme = (saved === 'dark' || saved === 'light')
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({
+  children
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const adsenseEnabled = isAdSenseConfigured();
+
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {adsenseEnabled && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
-      <body>{children}</body>
+      <body className="flex min-h-screen flex-col antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <Header />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

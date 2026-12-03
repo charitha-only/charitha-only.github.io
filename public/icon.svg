@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="7" fill="#0c0c0c" stroke="rgba(214,173,122,0.3)" stroke-width="1.5" />
-  <text x="7.5" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="800" fill="#f1f0ed">C</text>
-  <circle cx="23" cy="22" r="2.5" fill="#d6ad7a" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#0F172A" />
+  <circle cx="16" cy="16" r="10.25" stroke="#94A3B8" stroke-width="1.5" />
+  <path d="M20.8 11.2L18 18L11.2 20.8L14 14L20.8 11.2Z" fill="#2563EB" stroke="#F8FAFC" stroke-width="1.2" stroke-linejoin="round" />
+  <circle cx="16" cy="16" r="1.4" fill="#F8FAFC" />
 </svg>
