@@ -102,6 +102,17 @@ export default function HomePage() {
           eyebrow="Learning Hub"
           title="Latest Practical Guides"
           description="Clear, repeatable workflows designed for creators, YouTubers, freelancers, small businesses, and beginners."
+          action={
+            <div className="flex flex-wrap gap-2">
+              <Link href="/guides/" className="ac-btn-secondary text-xs">
+                All Guides
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              <Link href="/reviews/" className="ac-btn-secondary text-xs">
+                Reviews
+              </Link>
+            </div>
+          }
         />
 
         <div className="grid gap-4 md:grid-cols-3">
@@ -121,6 +132,12 @@ export default function HomePage() {
             eyebrow="Free Browser Tools"
             title="Zero-Login AI Utilities"
             description="Practical calculators and prompt tools running 100% locally in your browser with zero external tracking or account gates."
+            action={
+              <Link href="/free-tools/" className="ac-btn-primary text-xs">
+                Open Full 6-Tool Lab
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            }
           />
 
           <FreeToolsWorkbench />

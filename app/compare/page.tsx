@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CompareWorkbench } from "@/components/compare-workbench";
+import { ComparisonCard } from "@/components/comparison-card";
 import { LoadingState } from "@/components/loading-state";
-import { AI_TOOLS } from "@/lib/catalog";
+import { SectionHeading } from "@/components/section-heading";
+import { AI_TOOLS, POPULAR_COMPARISONS } from "@/lib/catalog";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -47,6 +49,19 @@ export default function ComparePage() {
       <Suspense fallback={<LoadingState cards={2} label="Loading comparison workbench..." />}>
         <CompareWorkbench tools={AI_TOOLS} />
       </Suspense>
+
+      <section className="mt-14 border-t border-slate-200 pt-10 dark:border-slate-800">
+        <SectionHeading
+          eyebrow="Comparison Index"
+          title="Editorial Head-to-Head Briefs"
+          description="Structured tradeoff summaries across popular workflow pairs with zero fabricated numerical scores."
+        />
+        <div className="grid gap-4 lg:grid-cols-3">
+          {POPULAR_COMPARISONS.map((cmp) => (
+            <ComparisonCard key={cmp.id} comparison={cmp} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

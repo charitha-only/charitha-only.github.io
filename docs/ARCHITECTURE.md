@@ -14,7 +14,14 @@ app/
   tools/
     page.tsx                # AI Tools Directory (/tools/) with Suspense LoadingState
     [slug]/page.tsx         # Static individual tool profiles (/tools/[slug]/)
-  compare/page.tsx          # Interactive up-to-3-tool comparison workbench (/compare/)
+  compare/page.tsx          # Interactive comparison workbench + Comparison Index (/compare/)
+  free-tools/page.tsx       # 6-tool browser-side Free Tools Lab (/free-tools/)
+  guides/
+    page.tsx                # Guides & Tutorials Index (/guides/)
+    [slug]/page.tsx         # Statically compiled MDX tutorial articles (/guides/[slug]/)
+  reviews/
+    page.tsx                # Reviews Index (/reviews/)
+    [slug]/page.tsx         # Statically compiled MDX review pages (/reviews/[slug]/)
   about/page.tsx            # Mission, independence model, audience
   contact/page.tsx          # Editorial desk details + static-safe mailto inquiry composer
   editorial-policy/page.tsx # Verification tiers (Verified, Partially Verified, Unverified, Draft)
@@ -23,23 +30,30 @@ app/
   disclaimer/page.tsx       # AI limitation & non-endorsement notice
   not-found.tsx             # Accessible 404 route
   robots.ts                 # Static robots.txt (force-static)
-  sitemap.ts                # Static XML sitemap (force-static, includes all /tools/[slug]/)
+  sitemap.ts                # Static XML sitemap (force-static, includes verified tools/guides)
+content/
+  guides/*.mdx              # Initial editorial tutorial drafts
+  reviews/*.mdx             # Initial software review drafts
 components/
   ad-slot.tsx               # Future AdSense wrapper (inert/null until real config active)
-  article-card.tsx          # Tutorial card with expandable takeaways
+  article-card.tsx          # Tutorial card with expandable takeaways & guide link
+  article-layout.tsx        # Reusable MDX article template (TOC, author, fact-check banner)
   brand-logo.tsx            # Text logo + compass vector mark
   breadcrumbs.tsx           # Semantic breadcrumb nav + BreadcrumbList JSON-LD
   category-card.tsx         # Interactive category card
   compare-workbench.tsx     # Up-to-3-tool side-by-side matrix (desktop table + mobile cards)
   comparison-card.tsx       # Comparison highlight card
   contact-composer.tsx      # Accessible client-side mailto & copyable brief builder
+  editorial-index.tsx       # Shared searchable/filterable MDX index for Guides & Reviews
   editorial-page-shell.tsx  # Shared layout for editorial/policy pages
   empty-state.tsx           # Accessible filter/search recovery state
   footer.tsx                # Publication footer + compliance navigation
-  free-tools-workbench.tsx  # Interactive browser-side AI utilities
+  free-tools-lab.tsx        # Full 6-tool interactive browser Free Tools Lab
+  free-tools-workbench.tsx  # Homepage 3-tool preview workbench
   header.tsx                # Sticky masthead + desktop nav + search jump + theme toggle
   homepage-explorer.tsx     # Homepage search, 8 category cards, featured & verified feeds
   loading-state.tsx         # Accessible skeleton loader
+  mdx-components.tsx        # Styled MDX elements & custom Callout with heading anchor IDs
   mobile-navigation.tsx     # Keyboard-escapable mobile drawer
   search-bar.tsx            # Accessible search input with clear button
   section-heading.tsx       # Eyebrow + heading + description layout primitive
@@ -50,11 +64,15 @@ components/
 lib/
   catalog.ts                # Curated AI tools, categories, comparisons, tutorials & lookup helpers
   format.ts                 # Pricing labels & compare storage constants
+  free-tools.ts             # Pure browser utility logic (prompts, ratios, UTM, image sizes)
+  mdx.ts                    # Build-time gray-matter loader, TOC extractor & reading time calculator
   seo.ts                    # Canonical URL helpers, OG/Twitter builders, JSON-LD generators
   site.ts                   # Site constants, env-driven URL, navigation, AdSense gate
   types.ts                  # Shared strict TypeScript types
 tests/
   catalog.test.ts           # Integrity & anti-fabrication validation for catalog data
+  free-tools.test.ts        # Prompt, ratio, UTM validation & size helper unit tests
+  mdx.test.ts               # MDX loader, heading anchor & reading time tests
   site.test.ts              # Navigation, tagline, and AdSense safety checks
 ```
 

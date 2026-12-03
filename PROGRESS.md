@@ -5,33 +5,30 @@
   - Phase 01 — Business Research, Competitor Analysis, SEO Framework & Architecture (`docs/*`)
   - Phase 02 — Brand Identity, Editorial Design System & Complete Homepage Development
   - Phase 03 — AI Tools Directory (`/tools`), Static Tool Profiles (`/tools/[slug]`), and Side-by-Side Comparison Engine (`/compare`)
+  - Phase 04 — Free Tools Lab (`/free-tools`) & MDX Editorial Publishing System (`/guides`, `/guides/[slug]`, `/reviews`, `/reviews/[slug]`)
 - **Active Branch:** `feat/ai-compass` (synced to GitHub `origin/feat/ai-compass`)
 
 ---
 
-## Phase 03 Log (Directory, Tool Detail Pages & Comparison Engine)
+## Phase 04 Log (Free Tools Lab & MDX Editorial System)
 ### Implemented
-1. **Strict Data Integrity & Verification Alignment (`lib/types.ts`, `lib/catalog.ts`, `components/verification-badge.tsx`, `app/editorial-policy/page.tsx`):**
-   - Standardized verification statuses to `verified`, `partially-verified`, `unverified`, and `draft`.
-   - Standardized pricing models to `free`, `freemium`, `paid`, `open-source`, and `not-verified`.
-   - Expanded curated catalog to 15 factual entries spanning all 8 categories and all 5 pricing filter models, explicitly documenting official pricing/free-plan limits only when verified and omitting unauthorized screenshots.
-2. **AI Tools Directory (`app/tools/page.tsx`, `components/tools-directory.tsx`):**
-   - Search by name, vendor, category, and description.
-   - Filters for all 8 categories, all 5 pricing tiers (`Free`, `Freemium`, `Paid`, `Open Source`, `Not Verified`), supported platforms, and sorting (`Featured First`, `Verification Priority`, `A–Z`, `Pricing Tier`).
-   - Accessible load-more pagination (`PAGE_SIZE = 6`), empty search state (`EmptyState`), one-click filter reset, and live compare selection bar persisted to `localStorage`.
-3. **Static Tool Detail Pages (`app/tools/[slug]/page.tsx`, `lib/seo.ts`):**
-   - Generated statically via `generateStaticParams()` with unique per-tool metadata, canonical URLs, `Breadcrumbs` + `BreadcrumbList`, and `SoftwareApplication` JSON-LD (without fabricated `aggregateRating`).
-   - Renders overview, official vendor website CTA, key features, limitations, advantages, disadvantages, verified pricing / free-plan limits (or honest unverified disclosure), authorized screenshots notice, alternative tools, related comparisons, and related tutorials.
-4. **Comparison Workbench (`app/compare/page.tsx`, `components/compare-workbench.tsx`):**
-   - Supports comparing up to 3 tools side-by-side (`localStorage` persisted + `?tools=` URL query support).
-   - Responsive dual layout: clean semantic comparison `<table>` on desktop (`md+`) and stacked mobile comparison cards (`< md`).
-5. **Dynamic Build-Time Sitemap (`app/sitemap.ts`):**
-   - Emits `/`, `/tools/`, `/compare/`, all 6 governance/legal pages, and all published `/tools/[slug]/` routes into `out/sitemap.xml`.
+1. **Free Tools Lab (`/free-tools/`, `components/free-tools-lab.tsx`, `lib/free-tools.ts`):**
+   - **AI Prompt Builder:** Task category, output style, task description, and requirements builder with live copy and blank-input validation.
+   - **AI Prompt Formatter:** Rule-based local organizer structuring rough prompts into Objective, Context, Instructions, Constraints, and Output Format (explicitly disclosed as deterministic formatting with no AI model).
+   - **Video Aspect Ratio Calculator:** Computes exact simplified ratio (`GCD`), decimal ratio, matches standard formats (`16:9`, `9:16`, `1:1`, `4:5`, `4:3`, `21:9`), recommends export presets, and validates invalid inputs.
+   - **YouTube Thumbnail Preview:** 100% browser-local file picker (`URL.createObjectURL` with clean memory revocation, zero server upload), live 16:9 canvas + mock title feed, `1280 × 720` reference frame & timestamp safe-zone overlay, replace/clear controls, and MIME error handling.
+   - **UTM Link Builder:** Strict `http:`/`https:` URL validator, required `utm_source`/`utm_medium`/`utm_campaign` + optional `term`/`content`, `URLSearchParams` encoding, and one-click copy.
+   - **Social Media Image Size Helper:** Filterable dimensions guide across YouTube, Instagram, X, LinkedIn, TikTok, and Facebook with one-click dimension copying.
+2. **MDX Publishing System (`lib/mdx.ts`, `components/mdx-components.tsx`, `components/article-layout.tsx`, `components/editorial-index.tsx`):**
+   - Build-time compilation with `gray-matter`, `@mdx-js/mdx`, and `remark-gfm` (`output: "export"` compatible).
+   - Automatic reading-time estimation, `h2`/`h3` Table of Contents extraction with matching heading anchor IDs, author profile card, last-updated metadata, related directory tools, and reusable `<MdxCallout>` component.
+   - Routes: `/guides/`, `/guides/[slug]/`, `/reviews/`, `/reviews/[slug]/`, plus Comparison Index integration on `/compare/`.
+3. **Initial Editorial Drafts (`content/guides/*.mdx`, `content/reviews/*.mdx`):**
+   - 4 category guide drafts (`AI Writing & Productivity`, `AI Video & Image`, `AI Digital Marketing`, `AI Coding & Automation`) and 2 honest review drafts (`Claude`, `Cursor`).
+   - Every draft carries `factChecked: false` (`Fact-Check Pending`), `robots: { index: false, follow: true }` until verified, and explicit human fact-checking checklists without fabricated test claims.
 
-### Phase 03 Verification Results (Observed)
+### Phase 04 Verification Results (Observed)
 - `npm run typecheck`: **Passed** (`0` errors)
-- `npm run test`: **Passed** (`8/8` tests passed, `0` failed)
+- `npm run test`: **Passed** (`16/16` tests passed across catalog, free-tools, mdx, and site suites)
 - `npm run lint`: **Passed** (`✔ No ESLint warnings or errors`)
-- `npm run build`: **Passed** (`29/29` static pages + `out/` exported, covering `/`, `/tools/`, `/compare/`, `15` `/tools/[slug]/` profiles, governance pages, `sitemap.xml`, and `robots.txt`)
-- Local HTTP Route Check (`http://localhost:3000`): **Passed** (`16/16` tested URLs returned HTTP `200`)
-- Interactive Browser QA (Desktop & Mobile): **Blocked by environment** (`chrome_devtools` MCP failed to connect: `DevToolsActivePort` missing for Chrome profile). Visual click/responsive testing should be run in a local Chrome session.
+- `npm run build`: **Passed** (`38/38` static pages exported to `out/`, including `/free-tools` `10.5 kB`, `/guides`, 4 `/guides/[slug]`, `/reviews`, 2 `/reviews/[slug]`, and `sitemap.xml`)

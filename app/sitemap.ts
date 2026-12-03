@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { AI_TOOLS } from "@/lib/catalog";
+import { getAllEditorialEntries } from "@/lib/mdx";
 import { buildCanonicalUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -8,6 +9,9 @@ const STATIC_ROUTES = [
   "/",
   "/tools/",
   "/compare/",
+  "/free-tools/",
+  "/guides/",
+  "/reviews/",
   "/about/",
   "/contact/",
   "/editorial-policy/",
@@ -23,10 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: buildCanonicalUrl(route),
     lastModified: baseModified,
     changeFrequency:
-      route === "/" || route === "/tools/" || route === "/compare/"
+      route === "/" || route === "/tools/" || route === "/free-tools/"
         ? "weekly"
         : "monthly",
-    priority: route === "/" ? 1 : route === "/tools/" ? 0.9 : 0.7
+    priority: route === "/" ? 1 : route === "/tools/" || route === "/free-tools/" ? 0.9 : 0.7
   }));
 
   const toolEntries: MetadataRoute.Sitemap = AI_TOOLS.filter(
@@ -38,5 +42,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8
   }));
 
-  return [...coreEntries, ...toolEntries];
+  // Only include fact-checked MDX guides/reviews in XML sitemap
+  const guideEntries: MetadataRoute.Sitemap = getAllEditorialEntries("guide")
+    .filter((entry) => entry.frontmatter.factChecked)
+    .map((entry) => ({
+      url: buildCanonicalUrl(`/guides/${entry.slug}/`),
+      lastModified: new Date(`${entry.frontmatter.updatedAt}T00:00:00.000Z`),
+      changeFrequency: "monthly",
+      priority: 0.8
+    }));
+
+  const reviewEntries: MetadataRoute.Sitemap = getAllEditorialEntries("review")
+    .filter((entry) => entry.frontmatter.factChecked)
+    .map((entry) => ({
+      url: buildCanonicalUrl(`/reviews/${entry.slug}/`),
+      lastModified: new Date(`${entry.frontmatter.updatedAt}T00:00:00.000Z`),
+      changeFrequency: "monthly",
+      priority: 0.8
+    }));
+
+  return [...coreEntries, ...toolEntries, ...guideEntries, ...reviewEntries];
 }

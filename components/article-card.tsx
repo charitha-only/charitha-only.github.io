@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BookOpen, ChevronDown, ChevronUp, Clock } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, ChevronDown, ChevronUp, Clock } from "lucide-react";
 import type { ArticleRecord } from "@/lib/types";
 
 interface ArticleCardProps {
@@ -25,7 +26,12 @@ export function ArticleCard({ article }: ArticleCardProps) {
         </div>
 
         <h3 className="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-950 dark:text-white">
-          {article.title}
+          <Link
+            href={`/guides/${article.slug}/`}
+            className="transition-colors hover:text-blue-700 dark:hover:text-blue-400"
+          >
+            {article.title}
+          </Link>
         </h3>
 
         <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -46,24 +52,34 @@ export function ArticleCard({ article }: ArticleCardProps) {
         )}
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
-        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-          For {article.audience}
-        </span>
-        <button
-          type="button"
-          onClick={() => setShowOutline((prev) => !prev)}
-          aria-expanded={showOutline}
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-xs font-semibold text-blue-700 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-blue-400 dark:hover:text-blue-300"
+      <div className="mt-5 space-y-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            For {article.audience}
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowOutline((prev) => !prev)}
+            aria-expanded={showOutline}
+            className="inline-flex min-h-8 items-center gap-1 rounded-md px-1 text-xs font-medium text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{showOutline ? "Hide summary" : "Quick summary"}</span>
+            {showOutline ? (
+              <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        <Link
+          href={`/guides/${article.slug}/`}
+          className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
         >
-          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{showOutline ? "Hide summary" : "Read summary"}</span>
-          {showOutline ? (
-            <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-        </button>
+          <span>Open full guide</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );

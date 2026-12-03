@@ -37,17 +37,17 @@ export const PRIMARY_NAV = [
   { label: "Explore AI", href: "/tools/" },
   { label: "Categories", href: "/#categories" },
   { label: "Compare", href: "/compare/" },
-  { label: "Guides", href: "/#tutorials" },
-  { label: "Free Tools", href: "/#free-tools" }
+  { label: "Guides", href: "/guides/" },
+  { label: "Free Tools", href: "/free-tools/" }
 ] as const;
 
 export const FOOTER_DISCOVERY_LINKS = [
   { label: "Explore AI Directory", href: "/tools/" },
   { label: "Compare AI Tools", href: "/compare/" },
-  { label: "Popular Categories", href: "/#categories" },
-  { label: "Recently Verified", href: "/#recently-verified" },
-  { label: "Latest Tutorials", href: "/#tutorials" },
-  { label: "Free Online Tools", href: "/#free-tools" }
+  { label: "Guides & Tutorials", href: "/guides/" },
+  { label: "AI Software Reviews", href: "/reviews/" },
+  { label: "Free Tools Lab", href: "/free-tools/" },
+  { label: "Popular Categories", href: "/#categories" }
 ] as const;
 
 export const FOOTER_GOVERNANCE_LINKS = [

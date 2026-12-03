@@ -1,0 +1,44 @@
+---
+title: "Cursor Review Draft: AI Code Editor Workflow, Context Ergonomics & Tradeoffs"
+description: "Structured draft reviewing Cursor's VS Code foundation, codebase indexing workflow, and security considerations pending hands-on benchmark testing."
+category: "AI Coding & Automation"
+kind: "review"
+searchIntent: "Commercial Investigation — software engineers evaluating Cursor against IDE plugins"
+audience: "Developers & Technical Freelancers"
+author:
+  name: "AI Compass Editorial Desk"
+  role: "Engineering Systems Editor"
+  bio: "Audits developer tooling documentation and architectural tradeoffs without fabricated productivity percentages."
+publishedAt: "2026-12-03"
+updatedAt: "2026-12-03"
+factChecked: false
+reviewStatus: "fact-check-pending"
+factCheckNotes: "DRAFT REVIEW — No fabricated developer speed-up percentages or invented benchmark claims. Requires logged hands-on repo refactoring tests before final publication."
+reviewedToolSlug: "cursor"
+relatedToolSlugs:
+  - "cursor"
+  - "github-copilot"
+  - "ollama"
+relatedGuideSlugs:
+  - "ai-coding-and-local-workflows-for-beginners"
+---
+
+## Editorial Scope
+
+This review draft evaluates [Cursor](/tools/cursor/) strictly on documented architecture and public plan terms. We deliberately exclude marketing claims like "10x faster coding" unless measured in a transparent, reproducible test environment.
+
+## Documented Strengths
+
+- **Zero Extension Migration Tax (for VS Code Users):** Built on the VS Code codebase so keybindings, themes, and extensions transfer cleanly.
+- **Repository Indexing & Diff Review:** Multi-file context gathering lowers copy-paste overhead across TypeScript, Next.js, and backend services while keeping diff approval visible.
+
+## Honest Operational Considerations
+
+- **Verification Discipline:** Generated multi-file edits still require running `tsc`, ESLint, and automated tests after every change.
+- **Privacy & Quota Planning:** Teams handling proprietary codebases must inspect vendor privacy mode controls explicitly, and heavy daily users should monitor monthly fast-request consumption.
+
+## Pending Human Verification Checklist
+
+- Execute a controlled multi-file TypeScript refactoring task on a sample open-source repository
+- Record observed diff accuracy, test pass rate, and exact request usage
+- Compare directly against [GitHub Copilot](/tools/github-copilot/) and [Ollama](/tools/ollama/) in identical tasks
