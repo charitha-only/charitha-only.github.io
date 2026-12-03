@@ -10,33 +10,52 @@
 app/
   globals.css               # Tailwind CSS v4 + light/dark editorial design tokens
   layout.tsx                # Fonts (next/font/google), base metadata, theme hydration script
-  page.tsx                  # Homepage (Hero, Quick Catalog Explorer, Categories, Roadmap Modules)
+  page.tsx                  # Homepage (Hero, Categories, Featured, Comparisons, Guides, Free Tools)
+  tools/
+    page.tsx                # AI Tools Directory (/tools/) with Suspense LoadingState
+    [slug]/page.tsx         # Static individual tool profiles (/tools/[slug]/)
+  compare/page.tsx          # Interactive up-to-3-tool comparison workbench (/compare/)
   about/page.tsx            # Mission, independence model, audience
   contact/page.tsx          # Editorial desk details + static-safe mailto inquiry composer
-  editorial-policy/page.tsx # Verification tiers, conflict-of-interest, corrections
+  editorial-policy/page.tsx # Verification tiers (Verified, Partially Verified, Unverified, Draft)
   privacy-policy/page.tsx   # Privacy posture, local theme storage, AdSense disclosure
   terms/page.tsx            # Usage terms & trademark notices
   disclaimer/page.tsx       # AI limitation & non-endorsement notice
   not-found.tsx             # Accessible 404 route
   robots.ts                 # Static robots.txt (force-static)
-  sitemap.ts                # Static XML sitemap (force-static)
+  sitemap.ts                # Static XML sitemap (force-static, includes all /tools/[slug]/)
 components/
   ad-slot.tsx               # Future AdSense wrapper (inert/null until real config active)
+  article-card.tsx          # Tutorial card with expandable takeaways
+  brand-logo.tsx            # Text logo + compass vector mark
   breadcrumbs.tsx           # Semantic breadcrumb nav + BreadcrumbList JSON-LD
-  catalog-preview.tsx       # Client-side search & category filter over Phase 1 starter tools
+  category-card.tsx         # Interactive category card
+  compare-workbench.tsx     # Up-to-3-tool side-by-side matrix (desktop table + mobile cards)
+  comparison-card.tsx       # Comparison highlight card
   contact-composer.tsx      # Accessible client-side mailto & copyable brief builder
-  site-footer.tsx           # Publication footer + compliance navigation
-  site-header.tsx           # Sticky masthead + mobile navigation drawer + theme toggle
+  editorial-page-shell.tsx  # Shared layout for editorial/policy pages
+  empty-state.tsx           # Accessible filter/search recovery state
+  footer.tsx                # Publication footer + compliance navigation
+  free-tools-workbench.tsx  # Interactive browser-side AI utilities
+  header.tsx                # Sticky masthead + desktop nav + search jump + theme toggle
+  homepage-explorer.tsx     # Homepage search, 8 category cards, featured & verified feeds
+  loading-state.tsx         # Accessible skeleton loader
+  mobile-navigation.tsx     # Keyboard-escapable mobile drawer
+  search-bar.tsx            # Accessible search input with clear button
+  section-heading.tsx       # Eyebrow + heading + description layout primitive
   theme-toggle.tsx          # Light/Dark editorial theme selector
+  tool-card.tsx             # Tool card with verification badge, compare toggle & links
+  tools-directory.tsx       # /tools search, faceted filter, sort, pagination & compare bar
   verification-badge.tsx    # Explicit verification tier pill
 lib/
-  catalog.ts                # Starter curated categories, tools, and planned module definitions
-  seo.ts                    # Canonical URL helpers, OpenGraph/Twitter builders, JSON-LD generators
+  catalog.ts                # Curated AI tools, categories, comparisons, tutorials & lookup helpers
+  format.ts                 # Pricing labels & compare storage constants
+  seo.ts                    # Canonical URL helpers, OG/Twitter builders, JSON-LD generators
   site.ts                   # Site constants, env-driven URL, navigation, AdSense gate
   types.ts                  # Shared strict TypeScript types
 tests/
   catalog.test.ts           # Integrity & anti-fabrication validation for catalog data
-  seo.test.ts               # Canonical URL, sitemap, JSON-LD, and AdSense safety checks
+  site.test.ts              # Navigation, tagline, and AdSense safety checks
 ```
 
 ## 3. Theme System Architecture

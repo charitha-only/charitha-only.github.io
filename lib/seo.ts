@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
-import type { BreadcrumbItem } from "./types";
+import type { AIToolRecord, BreadcrumbItem } from "./types";
 
 export function buildCanonicalUrl(pathname: string, baseUrl = SITE_URL): string {
   const cleanBase = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
@@ -90,5 +90,26 @@ export function buildWebSiteJsonLd(baseUrl = SITE_URL) {
         inLanguage: "en"
       }
     ]
+  };
+}
+
+/**
+ * SoftwareApplication structured data strictly omitting fabricated
+ * aggregateRating, fake review scores, or guessed dollar prices.
+ */
+export function buildToolJsonLd(tool: AIToolRecord, baseUrl = SITE_URL) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.name,
+    description: tool.description,
+    applicationCategory: tool.category_name,
+    operatingSystem: tool.supported_platforms.join(", "),
+    url: buildCanonicalUrl(`/tools/${tool.slug}/`, baseUrl),
+    sameAs: tool.official_url,
+    publisher: {
+      "@type": "Organization",
+      name: tool.vendor
+    }
   };
 }

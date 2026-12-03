@@ -80,6 +80,12 @@ export default function HomePage() {
             eyebrow="Side-by-Side"
             title="Popular AI Comparisons"
             description="Structured tradeoff comparisons built around real user workflows rather than arbitrary 5-star scores."
+            action={
+              <Link href="/compare/" className="ac-btn-secondary text-xs">
+                Open Comparison Tool
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            }
           />
 
           <div className="grid gap-4 lg:grid-cols-3">

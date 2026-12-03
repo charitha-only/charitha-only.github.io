@@ -1,31 +1,35 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   AlertCircle,
+  ArrowRight,
   Check,
   ChevronDown,
   ChevronUp,
-  ExternalLink
+  ExternalLink,
+  Scale
 } from "lucide-react";
-import type { AIToolRecord, PricingType } from "@/lib/types";
+import { PRICING_LABELS } from "@/lib/format";
+import type { AIToolRecord } from "@/lib/types";
 import { VerificationBadge } from "@/components/verification-badge";
 
 interface ToolCardProps {
   tool: AIToolRecord;
   compact?: boolean;
+  isCompared?: boolean;
+  compareDisabled?: boolean;
+  onToggleCompare?: (slug: string) => void;
 }
 
-const PRICING_LABELS: Record<PricingType, string> = {
-  free: "Free",
-  freemium: "Freemium",
-  "free-trial": "Free Trial",
-  paid: "Paid",
-  "open-source": "Open Source",
-  enterprise: "Enterprise"
-};
-
-export function ToolCard({ tool, compact = false }: ToolCardProps) {
+export function ToolCard({
+  tool,
+  compact = false,
+  isCompared = false,
+  compareDisabled = false,
+  onToggleCompare
+}: ToolCardProps) {
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -37,7 +41,12 @@ export function ToolCard({ tool, compact = false }: ToolCardProps) {
               {tool.vendor} &middot; {tool.category_name}
             </span>
             <h3 className="mt-1 text-lg font-bold tracking-tight text-slate-950 dark:text-white">
-              {tool.name}
+              <Link
+                href={`/tools/${tool.slug}/`}
+                className="transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:hover:text-blue-400"
+              >
+                {tool.name}
+              </Link>
             </h3>
           </div>
           <VerificationBadge status={tool.verification_status} />
@@ -69,7 +78,7 @@ export function ToolCard({ tool, compact = false }: ToolCardProps) {
           <div className="mt-4 space-y-3 border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
             <div>
               <p className="font-mono font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                Documented Capabilities
+                Key Features
               </p>
               <ul className="mt-1.5 space-y-1.5 text-slate-600 dark:text-slate-300">
                 {tool.features.map((feat) => (
@@ -86,7 +95,7 @@ export function ToolCard({ tool, compact = false }: ToolCardProps) {
 
             <div>
               <p className="font-mono font-semibold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                Known Caveats &amp; Limitations
+                Limitations
               </p>
               <ul className="mt-1.5 space-y-1.5 text-slate-600 dark:text-slate-300">
                 {tool.limitations.map((limit) => (
@@ -102,8 +111,10 @@ export function ToolCard({ tool, compact = false }: ToolCardProps) {
             </div>
 
             <div className="rounded-lg bg-slate-50 p-3 text-[11px] leading-relaxed text-slate-600 dark:bg-slate-950 dark:text-slate-400">
-              <strong className="text-slate-900 dark:text-slate-200">Pricing note:</strong>{" "}
-              {tool.pricing_note}
+              <strong className="text-slate-900 dark:text-slate-200">Pricing status:</strong>{" "}
+              {tool.pricing_verified && tool.pricing_info
+                ? tool.pricing_info
+                : "Pricing details are not independently verified — confirm directly on official vendor site."}
               <br />
               <strong className="text-slate-900 dark:text-slate-200">Verification:</strong>{" "}
               {tool.verification_note}
@@ -112,32 +123,61 @@ export function ToolCard({ tool, compact = false }: ToolCardProps) {
         )}
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5 dark:border-slate-800">
-        <button
-          type="button"
-          onClick={() => setExpanded((prev) => !prev)}
-          aria-expanded={expanded}
-          className="inline-flex min-h-9 items-center gap-1 rounded-md px-1 text-xs font-semibold text-slate-700 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-slate-300 dark:hover:text-white"
-        >
-          {expanded ? (
-            <>
-              Hide notes <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-            </>
-          ) : (
-            <>
-              View scope &amp; caveats <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-            </>
-          )}
-        </button>
+      <div className="mt-5 space-y-2.5 border-t border-slate-100 pt-3.5 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            aria-expanded={expanded}
+            className="inline-flex min-h-9 items-center gap-1 rounded-md px-1 text-xs font-semibold text-slate-700 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:text-slate-300 dark:hover:text-white"
+          >
+            {expanded ? (
+              <>
+                Hide quick notes <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            ) : (
+              <>
+                Quick notes <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            )}
+          </button>
 
-        <a
-          href={tool.official_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-900 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:border-blue-500 dark:hover:text-blue-400"
-        >
-          Official site <ExternalLink className="h-3 w-3" aria-hidden="true" />
-        </a>
+          {onToggleCompare && (
+            <button
+              type="button"
+              onClick={() => onToggleCompare(tool.slug)}
+              disabled={compareDisabled && !isCompared}
+              aria-pressed={isCompared}
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                isCompared
+                  ? "border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              }`}
+            >
+              <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isCompared ? "Selected" : "Compare"}</span>
+            </button>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <Link
+            href={`/tools/${tool.slug}/`}
+            className="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300"
+          >
+            <span>Full profile</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+
+          <a
+            href={tool.official_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-900 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:border-blue-500 dark:hover:text-blue-400"
+          >
+            Official site <ExternalLink className="h-3 w-3" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </article>
   );

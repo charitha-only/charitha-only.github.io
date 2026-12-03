@@ -34,18 +34,18 @@ export const ADSENSE_CLIENT_ID =
   (process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "").trim();
 
 export const PRIMARY_NAV = [
-  { label: "Explore AI", href: "/#featured" },
+  { label: "Explore AI", href: "/tools/" },
   { label: "Categories", href: "/#categories" },
-  { label: "Compare", href: "/#comparisons" },
+  { label: "Compare", href: "/compare/" },
   { label: "Guides", href: "/#tutorials" },
   { label: "Free Tools", href: "/#free-tools" }
 ] as const;
 
 export const FOOTER_DISCOVERY_LINKS = [
-  { label: "Explore AI Tools", href: "/#featured" },
+  { label: "Explore AI Directory", href: "/tools/" },
+  { label: "Compare AI Tools", href: "/compare/" },
   { label: "Popular Categories", href: "/#categories" },
   { label: "Recently Verified", href: "/#recently-verified" },
-  { label: "Popular Comparisons", href: "/#comparisons" },
   { label: "Latest Tutorials", href: "/#tutorials" },
   { label: "Free Online Tools", href: "/#free-tools" }
 ] as const;

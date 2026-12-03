@@ -1,15 +1,15 @@
 export type VerificationStatus =
-  | "cataloged"
-  | "official-docs-verified"
-  | "hands-on-tested";
+  | "verified"
+  | "partially-verified"
+  | "unverified"
+  | "draft";
 
 export type PricingType =
   | "free"
   | "freemium"
-  | "free-trial"
   | "paid"
   | "open-source"
-  | "enterprise";
+  | "not-verified";
 
 export type EditorialStatus =
   | "draft"
@@ -47,21 +47,35 @@ export interface CategoryRecord {
   priority_tier: "Core Pillar" | "Creator & Growth" | "Engineering & Ops";
 }
 
+export interface ToolScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+  authorized: boolean;
+}
+
 export interface AIToolRecord {
   id: string;
   name: string;
   slug: string;
   vendor: string;
   description: string;
-  category: string; // Category slug
+  overview: string;
+  category: string; // CategoryRecord.slug
   category_name: string;
   official_url: string;
   pricing_type: PricingType;
-  pricing_note: string;
+  pricing_verified: boolean;
+  pricing_info?: string;
+  free_plan_limits?: string;
   supported_platforms: string[];
   audiences: AudienceSegment[];
   features: string[];
   limitations: string[];
+  advantages: string[];
+  disadvantages: string[];
+  screenshots: ToolScreenshot[];
+  alternatives: string[]; // Tool slugs
   last_verified: string; // YYYY-MM-DD
   verification_status: VerificationStatus;
   editorial_status: EditorialStatus;
@@ -80,7 +94,8 @@ export interface ComparisonRecord {
   title: string;
   slug: string;
   summary: string;
-  compared_tools: string[];
+  compared_tools: string[]; // Tool names
+  compared_tool_slugs: string[]; // Tool slugs
   focus_audience: string;
   evaluation_criteria: EvaluationCriterion[];
   verdict_note: string;
@@ -97,6 +112,7 @@ export interface ArticleRecord {
   reading_time_minutes: number;
   published_at: string;
   updated_at: string;
+  related_tool_slugs: string[];
   key_takeaways: string[];
   status: EditorialStatus;
 }

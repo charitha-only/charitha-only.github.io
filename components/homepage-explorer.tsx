@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDown, CheckCircle2, Compass, Layers, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, CheckCircle2, Compass, Layers, ShieldCheck } from "lucide-react";
 import type { AIToolRecord, CategoryRecord } from "@/lib/types";
 import { CategoryCard } from "@/components/category-card";
 import { EmptyState } from "@/components/empty-state";
@@ -115,8 +116,15 @@ export function HomepageExplorer({ categories, tools }: HomepageExplorerProps) {
                   Browse Categories
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
+                <Link
+                  href={query.trim() ? `/tools/?q=${encodeURIComponent(query.trim())}` : "/tools/"}
+                  className="ac-btn-primary min-h-10 px-4 py-2 text-xs sm:text-sm"
+                >
+                  Open Full Directory
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
                 <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                  {tools.length} official-docs-checked entries across {categories.length} categories
+                  {tools.length} tools across {categories.length} categories
                 </span>
               </div>
             </div>
@@ -223,15 +231,21 @@ export function HomepageExplorer({ categories, tools }: HomepageExplorerProps) {
                 : "Widely adopted tools evaluated against official vendor documentation with explicit pricing structures and caveats."
             }
             action={
-              isFiltering ? (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="ac-btn-secondary text-xs"
-                >
-                  Show Featured Tools
-                </button>
-              ) : null
+              <div className="flex flex-wrap items-center gap-2">
+                {isFiltering && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="ac-btn-secondary text-xs"
+                  >
+                    Show Featured Tools
+                  </button>
+                )}
+                <Link href="/tools/" className="ac-btn-secondary text-xs">
+                  View all {tools.length} tools
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             }
           />
 

@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Editorial & Verification Policy",
   description:
-    "How AI Compass verifies AI product documentation, distinguishes tested tools from cataloged listings, and prevents fabricated ratings.",
+    "How AI Compass classifies tools as Verified, Partially Verified, Unverified, or Draft, and prevents fabricated claims or ratings.",
   pathname: "/editorial-policy/"
 });
 
@@ -18,41 +18,50 @@ export default function EditorialPolicyPage() {
       ]}
       eyebrow="Methodology & Standards"
       title="Editorial & Verification Policy"
-      lead="Our verification labels strictly separate products checked only against official vendor documentation from software that has undergone recorded hands-on evaluation."
+      lead="Our verification labels explicitly separate documentation-confirmed specifications from partial listings or unverified entries, while forbidding fake hands-on testing claims."
       lastUpdated="December 3, 2026"
     >
       <section className="space-y-4">
         <h2 className="text-xl font-bold text-slate-950 dark:text-white">
-          Three-Tier Verification Framework
+          Standardized Verification Statuses
         </h2>
         <p>
-          Every tool listed on AI Compass displays one of three standardized verification badges.
-          We never claim hands-on testing unless test notes and execution dates are explicitly
-          recorded.
+          Every tool listed on AI Compass displays one of four standardized verification statuses.
+          Whenever pricing details, free-tier caps, or features remain uncertain or gated behind
+          custom sales quotes, we display that uncertainty openly instead of guessing.
         </p>
 
-        <div className="grid gap-4 pt-2 sm:grid-cols-3">
+        <div className="grid gap-4 pt-2 sm:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <VerificationBadge status="cataloged" />
+            <VerificationBadge status="verified" />
             <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              High-level catalog listing created from public vendor positioning. Detailed
-              capabilities and caveats have not yet been audited against full documentation.
+              Official website URL, category scope, supported platforms, pricing structure, and core
+              capabilities cross-checked against public vendor documentation on the stated verification
+              date. Does not imply an independent benchmark unless testing notes explicitly state so.
             </p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <VerificationBadge status="official-docs-verified" />
+            <VerificationBadge status="partially-verified" />
             <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Official domain, platform support, pricing tier model, and core capabilities verified
-              against vendor documentation on the stated review date.
+              Official domain and core product overview confirmed, while specific tier limits,
+              regional rollouts, or enterprise fee structures remain subject to account verification.
             </p>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <VerificationBadge status="hands-on-tested" />
+            <VerificationBadge status="unverified" />
             <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Directly exercised on real tasks by an editor with documented inputs, observed
-              failures, and reproducible criteria.
+              Cataloged from initial public product overview; full vendor documentation, pricing
+              structure, and free plan caps have not yet been audited by an editor.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <VerificationBadge status="draft" />
+            <p className="mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Internal working entry undergoing editorial validation prior to public directory
+              publication.
             </p>
           </div>
         </div>
@@ -63,15 +72,15 @@ export default function EditorialPolicyPage() {
           Strict Anti-Fabrication Rules
         </h2>
         <ul className="list-disc space-y-2 pl-5">
-          <li>We do not generate synthetic user reviews, testimonials, or traffic counts.</li>
+          <li>We never invent product features, pricing figures, or free-plan quotas.</li>
+          <li>We never publish synthetic user reviews, star ratings, or estimated user counts.</li>
           <li>
-            We do not attach arbitrary numerical scores (such as 4.9/5 or 97/100) without documented
-            methodology and hands-on testing.
+            We never state or imply hands-on benchmark testing unless real documented evaluation
+            took place.
           </li>
           <li>
-            Because vendor subscription fees change frequently, pricing badges indicate the tier
-            structure (Free, Freemium, Paid, Open Source) and direct readers to the vendor&apos;s
-            official pricing page for exact current rates.
+            When pricing cannot be confirmed cleanly without contacting sales or regional billing,
+            listings are tagged <strong>Not Verified</strong> and link directly to the vendor.
           </li>
         </ul>
       </section>
@@ -82,9 +91,8 @@ export default function EditorialPolicyPage() {
         </h2>
         <p>
           Advertising revenue (such as future Google AdSense units) is strictly separated from
-          editorial content. Sponsored content, if ever introduced, would carry an unmistakable
-          &ldquo;Sponsored&rdquo; label. Readers can report factual discrepancies through our
-          Contact page at any time.
+          editorial content. Readers and vendors can submit official documentation links to request
+          a verification update or factual correction through our Contact page at any time.
         </p>
       </section>
     </EditorialPageShell>
