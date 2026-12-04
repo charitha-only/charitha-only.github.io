@@ -123,10 +123,22 @@ export function FreeToolsLab() {
     };
   }, [thumbUrl]);
 
+  const ALLOWED_THUMB_TYPES = new Set([
+    "image/png",
+    "image/jpeg",
+    "image/webp",
+    "image/avif"
+  ]);
+  const MAX_THUMB_BYTES = 15 * 1024 * 1024;
+
   const handleThumbFile = (file: File | undefined) => {
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setThumbError("Please select a valid image file (PNG, JPG, WebP, or AVIF).");
+    if (!ALLOWED_THUMB_TYPES.has(file.type)) {
+      setThumbError("Please select a PNG, JPG, WebP, or AVIF raster image.");
+      return;
+    }
+    if (file.size > MAX_THUMB_BYTES) {
+      setThumbError("File exceeds 15 MB local preview limit. Choose a smaller image.");
       return;
     }
     if (thumbUrl) {
@@ -604,7 +616,7 @@ export function FreeToolsLab() {
                   ref={fileInputRef}
                   id="thumb-file-input"
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/webp,image/avif"
                   onChange={(e) => handleThumbFile(e.target.files?.[0])}
                   className="sr-only"
                 />

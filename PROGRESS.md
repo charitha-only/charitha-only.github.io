@@ -6,29 +6,37 @@
   - Phase 02 — Brand Identity, Editorial Design System & Complete Homepage Development
   - Phase 03 — AI Tools Directory (`/tools`), Static Tool Profiles (`/tools/[slug]`), and Side-by-Side Comparison Engine (`/compare`)
   - Phase 04 — Free Tools Lab (`/free-tools`) & MDX Editorial Publishing System (`/guides`, `/guides/[slug]`, `/reviews`, `/reviews/[slug]`)
-- **Active Branch:** `feat/ai-compass` (synced to GitHub `origin/feat/ai-compass`)
+  - Phase 05 — Technical SEO, Performance, Security & Google AdSense Readiness Audit
+- **Active Branch:** `main` & `feat/ai-compass` synced on GitHub (`charitha-only/charitha-only.github.io`)
 
 ---
 
-## Phase 04 Log (Free Tools Lab & MDX Editorial System)
-### Implemented
-1. **Free Tools Lab (`/free-tools/`, `components/free-tools-lab.tsx`, `lib/free-tools.ts`):**
-   - **AI Prompt Builder:** Task category, output style, task description, and requirements builder with live copy and blank-input validation.
-   - **AI Prompt Formatter:** Rule-based local organizer structuring rough prompts into Objective, Context, Instructions, Constraints, and Output Format (explicitly disclosed as deterministic formatting with no AI model).
-   - **Video Aspect Ratio Calculator:** Computes exact simplified ratio (`GCD`), decimal ratio, matches standard formats (`16:9`, `9:16`, `1:1`, `4:5`, `4:3`, `21:9`), recommends export presets, and validates invalid inputs.
-   - **YouTube Thumbnail Preview:** 100% browser-local file picker (`URL.createObjectURL` with clean memory revocation, zero server upload), live 16:9 canvas + mock title feed, `1280 × 720` reference frame & timestamp safe-zone overlay, replace/clear controls, and MIME error handling.
-   - **UTM Link Builder:** Strict `http:`/`https:` URL validator, required `utm_source`/`utm_medium`/`utm_campaign` + optional `term`/`content`, `URLSearchParams` encoding, and one-click copy.
-   - **Social Media Image Size Helper:** Filterable dimensions guide across YouTube, Instagram, X, LinkedIn, TikTok, and Facebook with one-click dimension copying.
-2. **MDX Publishing System (`lib/mdx.ts`, `components/mdx-components.tsx`, `components/article-layout.tsx`, `components/editorial-index.tsx`):**
-   - Build-time compilation with `gray-matter`, `@mdx-js/mdx`, and `remark-gfm` (`output: "export"` compatible).
-   - Automatic reading-time estimation, `h2`/`h3` Table of Contents extraction with matching heading anchor IDs, author profile card, last-updated metadata, related directory tools, and reusable `<MdxCallout>` component.
-   - Routes: `/guides/`, `/guides/[slug]/`, `/reviews/`, `/reviews/[slug]/`, plus Comparison Index integration on `/compare/`.
-3. **Initial Editorial Drafts (`content/guides/*.mdx`, `content/reviews/*.mdx`):**
-   - 4 category guide drafts (`AI Writing & Productivity`, `AI Video & Image`, `AI Digital Marketing`, `AI Coding & Automation`) and 2 honest review drafts (`Claude`, `Cursor`).
-   - Every draft carries `factChecked: false` (`Fact-Check Pending`), `robots: { index: false, follow: true }` until verified, and explicit human fact-checking checklists without fabricated test claims.
+## Phase 05 Log (Technical SEO, Performance, Security & AdSense Readiness)
+### Fixes & Hardening Applied
+1. **SEO & Metadata (`lib/seo.ts`, `app/not-found.tsx`, `app/tools/[slug]/page.tsx`, `app/guides/[slug]/page.tsx`, `app/reviews/[slug]/page.tsx`):**
+   - Preserved `/og-image.png` (`1200 × 630`) and `summary_large_image` across all `createPageMetadata()` subpages.
+   - Added `robots: { index: false, follow: false }` on `/404/` (`app/not-found.tsx`) and helpful discovery links.
+   - Added `Article` JSON-LD schema (`buildArticleJsonLd()`) inside `ArticleLayout` for guides and reviews, and `logo` inside `Organization` JSON-LD.
+   - Held `unverified` tool profiles (`/tools/glean/`) and un-fact-checked MDX drafts (`/guides/*`, `/reviews/*`) at `noindex, follow` and excluded them from `app/sitemap.ts` (`26` verified URLs in `out/sitemap.xml`).
+2. **Security & Privacy Hardening (`components/free-tools-lab.tsx`, `components/contact-composer.tsx`, `public/_headers`):**
+   - Restricted YouTube Thumbnail Preview to raster formats (`PNG`, `JPEG`, `WebP`, `AVIF`) with a `15 MB` cap.
+   - Added `maxLength` guards in `ContactComposer`.
+   - Added Cloudflare Pages `public/_headers` security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`).
+3. **Audit Reports Created:**
+   - `docs/TECHNICAL_SEO_AUDIT.md`
+   - `docs/ADSENSE_READINESS.md`
+   - `docs/PERFORMANCE_AUDIT.md`
+   - `docs/SECURITY_AUDIT.md`
 
-### Phase 04 Verification Results (Observed)
+### Phase 05 Verification Results (Observed After Final Code Edits)
 - `npm run typecheck`: **Passed** (`0` errors)
-- `npm run test`: **Passed** (`16/16` tests passed across catalog, free-tools, mdx, and site suites)
+- `npm run test`: **Passed** (`16/16` unit tests passed, `0` failed)
 - `npm run lint`: **Passed** (`✔ No ESLint warnings or errors`)
-- `npm run build`: **Passed** (`38/38` static pages exported to `out/`, including `/free-tools` `10.5 kB`, `/guides`, 4 `/guides/[slug]`, `/reviews`, 2 `/reviews/[slug]`, and `sitemap.xml`)
+- `npm run build`: **Passed** (`38/38` static pages exported to `out/`; First Load JS `103 kB` shared, `/` `118 kB`, `/guides/[slug]` `110 kB`, `/free-tools` `117 kB`)
+- Exported HTML & Sitemap Assertions: Verified `out/sitemap.xml` = `26` URLs, `out/404.html` = `noindex`, `out/tools/glean/index.html` = `noindex`, MDX guides = `Article` JSON-LD + `noindex`.
+
+### Remaining Honest Blockers Before Public Launch / AdSense Submission
+1. **Production Domain & Email:** Set real `NEXT_PUBLIC_SITE_URL` (replacing `aicompass.example.com`) and `NEXT_PUBLIC_CONTACT_EMAIL`.
+2. **Draft Fact-Checking:** Complete human editorial fact-checks (`factChecked: true`) across the 6 initial MDX drafts + audit `/tools/glean/` before enabling search indexing.
+3. **Real Browser Lighthouse Check:** Run Lighthouse / Core Web Vitals checks in Chrome once deployed (headless Chrome DevTools MCP could not attach locally because `DevToolsActivePort` was unavailable).
+4. **AdSense Approval & Consent:** Keep `NEXT_PUBLIC_ADSENSE_ENABLED=false` and zero `ads.txt` until real AdSense approval is granted.

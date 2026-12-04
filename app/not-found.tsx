@@ -5,7 +5,9 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Page Not Found",
   description: "The requested AI Compass page could not be located.",
-  pathname: "/404/"
+  pathname: "/404/",
+  noIndex: true,
+  noFollow: true
 });
 
 export default function NotFound() {
@@ -21,21 +23,21 @@ export default function NotFound() {
         Page not found
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-        The address you requested does not exist or belongs to an upcoming module on the
-        development roadmap.
+        The requested URL could not be found or has moved. Browse verified tools, editorial guides,
+        or free utilities using the shortcuts below.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link
-          href="/"
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500"
-        >
-          Return to Homepage
+        <Link href="/" className="ac-btn-primary text-xs sm:text-sm">
+          Homepage
         </Link>
-        <Link
-          href="/editorial-policy/"
-          className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-        >
-          Editorial Policy
+        <Link href="/tools/" className="ac-btn-secondary text-xs sm:text-sm">
+          AI Tools Directory
+        </Link>
+        <Link href="/guides/" className="ac-btn-secondary text-xs sm:text-sm">
+          Guides
+        </Link>
+        <Link href="/free-tools/" className="ac-btn-secondary text-xs sm:text-sm">
+          Free Tools Lab
         </Link>
       </div>
     </div>

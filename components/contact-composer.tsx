@@ -114,6 +114,7 @@ export function ContactComposer() {
             <input
               id="contact-name"
               type="text"
+              maxLength={100}
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
               placeholder="e.g. Alex Fernando"
@@ -132,6 +133,7 @@ export function ContactComposer() {
           <input
             id="contact-subject"
             type="text"
+            maxLength={150}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Brief summary of the tool, link, or question"
@@ -149,6 +151,7 @@ export function ContactComposer() {
           <textarea
             id="contact-details"
             rows={5}
+            maxLength={3000}
             value={details}
             onChange={(e) => {
               setDetails(e.target.value);

@@ -52,10 +52,15 @@ export async function generateMetadata({
     });
   }
 
+  const isReadyForIndex =
+    tool.verification_status === "verified" ||
+    tool.verification_status === "partially-verified";
+
   return createPageMetadata({
     title: `${tool.name} — Features, Pricing Model & Caveats`,
     description: `${tool.description} Verification status: ${tool.verification_status} (${tool.last_verified}).`,
-    pathname: `/tools/${tool.slug}/`
+    pathname: `/tools/${tool.slug}/`,
+    noIndex: !isReadyForIndex
   });
 }
 

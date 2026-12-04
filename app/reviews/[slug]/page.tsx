@@ -33,20 +33,15 @@ export async function generateMetadata({
     });
   }
 
-  const baseMeta = createPageMetadata({
+  return createPageMetadata({
     title: entry.frontmatter.title,
     description: entry.frontmatter.description,
-    pathname: `/reviews/${entry.slug}/`
+    pathname: `/reviews/${entry.slug}/`,
+    type: "article",
+    publishedTime: entry.frontmatter.publishedAt,
+    modifiedTime: entry.frontmatter.updatedAt,
+    noIndex: !entry.frontmatter.factChecked
   });
-
-  if (!entry.frontmatter.factChecked) {
-    return {
-      ...baseMeta,
-      robots: { index: false, follow: true }
-    };
-  }
-
-  return baseMeta;
 }
 
 export default async function ReviewArticlePage({ params }: ReviewPageProps) {

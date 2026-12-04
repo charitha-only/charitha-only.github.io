@@ -34,7 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const toolEntries: MetadataRoute.Sitemap = AI_TOOLS.filter(
-    (tool) => tool.editorial_status === "published"
+    (tool) =>
+      tool.editorial_status === "published" &&
+      (tool.verification_status === "verified" ||
+        tool.verification_status === "partially-verified")
   ).map((tool) => ({
     url: buildCanonicalUrl(`/tools/${tool.slug}/`),
     lastModified: new Date(`${tool.last_verified}T00:00:00.000Z`),

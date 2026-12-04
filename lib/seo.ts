@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 import type { AIToolRecord, BreadcrumbItem } from "./types";
+import type { EditorialEntry } from "./mdx";
 
 export function buildCanonicalUrl(pathname: string, baseUrl = SITE_URL): string {
   const cleanBase = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
@@ -22,15 +23,26 @@ interface PageSeoOptions {
   title: string;
   description?: string;
   pathname: string;
+  noIndex?: boolean;
+  noFollow?: boolean;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 export function createPageMetadata({
   title,
   description = SITE_DESCRIPTION,
-  pathname
+  pathname,
+  noIndex = false,
+  noFollow = false,
+  type = "website",
+  publishedTime,
+  modifiedTime
 }: PageSeoOptions): Metadata {
   const canonicalUrl = buildCanonicalUrl(pathname);
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const ogImageUrl = buildCanonicalUrl("/og-image.png");
 
   return {
     title,
@@ -43,13 +55,28 @@ export function createPageMetadata({
       description,
       url: canonicalUrl,
       siteName: SITE_NAME,
-      type: "website",
-      locale: "en_US"
+      type,
+      locale: "en_US",
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: fullTitle
+        }
+      ]
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: fullTitle,
-      description
+      description,
+      images: [ogImageUrl]
+    },
+    robots: {
+      index: !noIndex,
+      follow: !noFollow
     }
   };
 }
@@ -71,21 +98,23 @@ export function buildBreadcrumbJsonLd(
 }
 
 export function buildWebSiteJsonLd(baseUrl = SITE_URL) {
+  const rootUrl = buildCanonicalUrl("/", baseUrl);
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": `${buildCanonicalUrl("/", baseUrl)}#organization`,
+        "@id": `${rootUrl}#organization`,
         name: SITE_NAME,
-        url: buildCanonicalUrl("/", baseUrl),
+        url: rootUrl,
+        logo: buildCanonicalUrl("/icon.svg", baseUrl),
         description: SITE_DESCRIPTION
       },
       {
         "@type": "WebSite",
-        "@id": `${buildCanonicalUrl("/", baseUrl)}#website`,
+        "@id": `${rootUrl}#website`,
         name: SITE_NAME,
-        url: buildCanonicalUrl("/", baseUrl),
+        url: rootUrl,
         description: SITE_DESCRIPTION,
         inLanguage: "en"
       }
@@ -110,6 +139,36 @@ export function buildToolJsonLd(tool: AIToolRecord, baseUrl = SITE_URL) {
     publisher: {
       "@type": "Organization",
       name: tool.vendor
+    }
+  };
+}
+
+/**
+ * Article structured data strictly omitting fabricated ratings.
+ */
+export function buildArticleJsonLd(
+  entry: EditorialEntry,
+  pathname: string,
+  baseUrl = SITE_URL
+) {
+  const pageUrl = buildCanonicalUrl(pathname, baseUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.frontmatter.title,
+    description: entry.frontmatter.description,
+    datePublished: entry.frontmatter.publishedAt,
+    dateModified: entry.frontmatter.updatedAt,
+    mainEntityOfPage: pageUrl,
+    inLanguage: "en",
+    author: {
+      "@type": "Person",
+      name: entry.frontmatter.author.name
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: buildCanonicalUrl("/", baseUrl)
     }
   };
 }

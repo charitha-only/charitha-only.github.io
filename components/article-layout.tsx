@@ -13,6 +13,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ToolCard } from "@/components/tool-card";
 import { getToolBySlug } from "@/lib/catalog";
 import type { EditorialEntry } from "@/lib/mdx";
+import { buildArticleJsonLd } from "@/lib/seo";
 import type { AIToolRecord, BreadcrumbItem } from "@/lib/types";
 
 interface ArticleLayoutProps {
@@ -38,8 +39,18 @@ export function ArticleLayout({
     ? getToolBySlug(frontmatter.reviewedToolSlug)
     : undefined;
 
+  const articlePathname =
+    frontmatter.kind === "review"
+      ? `/reviews/${entry.slug}/`
+      : `/guides/${entry.slug}/`;
+  const articleJsonLd = buildArticleJsonLd(entry, articlePathname);
+
   return (
     <article className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Explicit Draft / Fact-Check Warning Banner */}
