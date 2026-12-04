@@ -19,7 +19,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
           <span className="rounded-md bg-blue-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
             {article.category}
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-600 dark:text-slate-400">
             <Clock className="h-3 w-3" aria-hidden="true" />
             {article.reading_time_minutes} min read
           </span>
@@ -54,7 +54,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
 
       <div className="mt-5 space-y-2 border-t border-slate-100 pt-3.5 dark:border-slate-800">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
             For {article.audience}
           </span>
           <button

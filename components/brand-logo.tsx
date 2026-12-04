@@ -39,7 +39,7 @@ export function BrandLogo({ showSubtext = true, href = "/" }: BrandLogoProps) {
           {SITE_NAME}
         </span>
         {showSubtext && (
-          <span className="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <span className="mt-0.5 font-mono text-[10px] font-medium uppercase tracking-widest text-slate-600 dark:text-slate-400">
             AI Discovery
           </span>
         )}

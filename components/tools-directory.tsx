@@ -4,6 +4,11 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, ChevronDown, RotateCcw, Scale, X } from "lucide-react";
+import {
+  collectSupportedPlatforms,
+  filterAndSortTools,
+  type DirectorySortOption
+} from "@/lib/directory";
 import { COMPARE_STORAGE_KEY, MAX_COMPARE_TOOLS, PRICING_LABELS } from "@/lib/format";
 import type { AIToolRecord, CategoryRecord, PricingType } from "@/lib/types";
 import { EmptyState } from "@/components/empty-state";
@@ -14,8 +19,6 @@ interface ToolsDirectoryProps {
   tools: AIToolRecord[];
   categories: CategoryRecord[];
 }
-
-type SortOption = "featured" | "name-asc" | "verified-desc" | "pricing";
 
 const PAGE_SIZE = 6;
 
@@ -34,7 +37,7 @@ export function ToolsDirectory({ tools, categories }: ToolsDirectoryProps) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedPricing, setSelectedPricing] = useState("all");
   const [selectedPlatform, setSelectedPlatform] = useState("all");
-  const [sortBy, setSortBy] = useState<SortOption>("featured");
+  const [sortBy, setSortBy] = useState<DirectorySortOption>("featured");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
 
@@ -95,76 +98,19 @@ export function ToolsDirectory({ tools, categories }: ToolsDirectoryProps) {
     updateCompareSlugs([...compareSlugs, slug]);
   };
 
-  const allPlatforms = useMemo(() => {
-    const set = new Set<string>();
-    for (const tool of tools) {
-      for (const platform of tool.supported_platforms) {
-        set.add(platform);
-      }
-    }
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [tools]);
+  const allPlatforms = useMemo(() => collectSupportedPlatforms(tools), [tools]);
 
-  const filteredAndSortedTools = useMemo(() => {
-    const q = query.trim().toLowerCase();
-
-    const filtered = tools.filter((tool) => {
-      if (selectedCategory !== "all" && tool.category !== selectedCategory) {
-        return false;
-      }
-      if (selectedPricing !== "all" && tool.pricing_type !== selectedPricing) {
-        return false;
-      }
-      if (
-        selectedPlatform !== "all" &&
-        !tool.supported_platforms.includes(selectedPlatform)
-      ) {
-        return false;
-      }
-      if (!q) return true;
-
-      return (
-        tool.name.toLowerCase().includes(q) ||
-        tool.description.toLowerCase().includes(q) ||
-        tool.vendor.toLowerCase().includes(q) ||
-        tool.category_name.toLowerCase().includes(q)
-      );
-    });
-
-    const sorted = [...filtered];
-    sorted.sort((a, b) => {
-      if (sortBy === "name-asc") {
-        return a.name.localeCompare(b.name);
-      }
-      if (sortBy === "verified-desc") {
-        const statusOrder = {
-          verified: 0,
-          "partially-verified": 1,
-          unverified: 2,
-          draft: 3
-        };
-        const diff = statusOrder[a.verification_status] - statusOrder[b.verification_status];
-        if (diff !== 0) return diff;
-        return b.last_verified.localeCompare(a.last_verified);
-      }
-      if (sortBy === "pricing") {
-        const pricingOrder: Record<PricingType, number> = {
-          free: 0,
-          "open-source": 1,
-          freemium: 2,
-          paid: 3,
-          "not-verified": 4
-        };
-        return pricingOrder[a.pricing_type] - pricingOrder[b.pricing_type];
-      }
-      // Default: featured first, then verified, then alphabetical
-      const featDiff = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
-      if (featDiff !== 0) return featDiff;
-      return a.name.localeCompare(b.name);
-    });
-
-    return sorted;
-  }, [query, selectedCategory, selectedPricing, selectedPlatform, sortBy, tools]);
+  const filteredAndSortedTools = useMemo(
+    () =>
+      filterAndSortTools(tools, {
+        query,
+        category: selectedCategory,
+        pricing: selectedPricing,
+        platform: selectedPlatform,
+        sortBy
+      }),
+    [query, selectedCategory, selectedPricing, selectedPlatform, sortBy, tools]
+  );
 
   const visibleTools = filteredAndSortedTools.slice(0, visibleCount);
   const hasMore = visibleCount < filteredAndSortedTools.length;
@@ -307,7 +253,7 @@ export function ToolsDirectory({ tools, categories }: ToolsDirectoryProps) {
             <select
               id="dir-sort-by"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              onChange={(e) => setSortBy(e.target.value as DirectorySortOption)}
               className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-950 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             >
               <option value="featured">Featured First</option>

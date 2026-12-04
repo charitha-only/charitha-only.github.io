@@ -58,7 +58,7 @@ export function CategoryCard({
           >
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="font-mono text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400">
             {toolCount} {toolCount === 1 ? "tool" : "tools"}
           </span>
         </div>

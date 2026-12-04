@@ -7,10 +7,11 @@ AI Compass is an independent global AI discovery, comparison, tutorial, and brow
 
 ## 2. Non-Negotiable Integrity & AdSense Guardrails
 1. **No fabricated ratings or reviews:** Never invent numerical scores (e.g., "4.8/5"), user review quotes, or traffic statistics.
-2. **Strict verification labeling:** Every tool entry must declare an explicit `verificationStatus`:
-   - `cataloged` — Listed from initial public product overview; specs not yet cross-checked.
-   - `official-docs-verified` — Key capabilities, official URL, and pricing tier structure checked against official vendor documentation (no fabricated hands-on benchmarks).
-   - `hands-on-tested` — Actually evaluated in a documented test environment with recorded test date and methodology.
+2. **Strict verification labeling:** Every tool entry must declare an explicit `verification_status`:
+   - `verified` — Official URL, category, platforms, pricing model, and documented features verified against public vendor documentation with date recorded.
+   - `partially-verified` — Official site and core workflow verified while regional limits or tier quotas remain subject to change.
+   - `unverified` — Initial overview only; held `noindex` and excluded from `sitemap.xml` until verified.
+   - `draft` — Internal work-in-progress record; not published to directory index.
 3. **No deceptive testing claims:** Never state "we tested X" or "best overall in our lab" unless documented testing actually took place.
 4. **Pricing accuracy:** Because AI pricing changes frequently, state pricing tiers qualitatively (`Free`, `Freemium`, `Paid`, `Open Source`, `Enterprise`) and direct users to the official vendor pricing page rather than guessing exact dollar amounts that may become stale.
 5. **AdSense discipline:**
